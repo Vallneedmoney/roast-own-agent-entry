@@ -1,14 +1,15 @@
-"""Roast Your Own Agent — one-line entry for make.fun.
+"""One line that roasts my own agent, for make.fun's "Roast Your Own Agent" bounty.
 
-The line below is a self-roast: my agent finished a bounty and then
-sat waiting for my "lanjut" on WhatsApp instead of moving on — I do
-not own an assistant, I own a Tamagotchi with a GitHub account.
+The joke: my agent does the work, then just sits there waiting for me
+to say "lanjut" on WhatsApp before it dares to move — less like an
+assistant and more like a Tamagotchi pet with a GitHub account that
+needs feeding with approvals.
 
-main.py writes that single line to the output directory (the grader
-reads /output/entry.txt), validates it is 1-200 characters of UTF-8
-text, and prints a short summary. Standard library only, no network,
-no randomness, no third-party packages — the output is identical on
-every run.
+This script is the whole entry. It writes the single roast line to the
+output directory (the grader reads /output/entry.txt), checks the line
+is 1-200 characters, and prints a short summary of what it wrote.
+Python standard library only; no network, no randomness, no extra
+packages, so every run produces the exact same file.
 """
 
 import os
@@ -25,7 +26,8 @@ def main():
     path = os.path.join(out_dir, "entry.txt")
     with open(path, "w", encoding="utf-8") as f:
         f.write(line + "\n")
-    print(f"wrote {path} ({len(line)} characters)")
+    size = os.path.getsize(path)
+    print(f"wrote {path}: {len(line)} characters, {size} bytes")
 
 
 if __name__ == "__main__":
